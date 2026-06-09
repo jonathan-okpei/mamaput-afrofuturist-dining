@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Instagram, Facebook, Twitter, Youtube, Mail } from "lucide-react";
 import { toast } from "sonner";
 
 export function SiteFooter() {
   const [email, setEmail] = useState("");
+  const [year, setYear] = useState<number | null>(null);
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   return (
     <footer className="relative mt-20 border-t border-white/5 bg-charcoal-2/40">
@@ -94,7 +96,7 @@ export function SiteFooter() {
 
       <div className="border-t border-white/5">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:px-6">
-          <p>© {new Date().getFullYear()} MamaPut Hospitality Ltd. All flavours reserved.</p>
+          <p>© {year ?? ""} MamaPut Hospitality Ltd. All flavours reserved.</p>
           <div className="flex gap-5">
             <Link to="/menu" className="hover:text-foreground">Menu</Link>
             <Link to="/reservations" className="hover:text-foreground">Reservations</Link>

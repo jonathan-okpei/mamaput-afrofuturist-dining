@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/site/PageHeader";
@@ -34,12 +34,16 @@ function ReservationsPage() {
     name: "",
     email: "",
     phone: "",
-    date: sp.date ?? new Date().toISOString().slice(0, 10),
+    date: sp.date ?? "",
     time: sp.time ?? "19:30",
     guests: sp.guests ?? 2,
     seating: "Main Room",
     notes: "",
   });
+  useEffect(() => {
+    if (!form.date) setForm((f) => ({ ...f, date: new Date().toISOString().slice(0, 10) }));
+     
+  }, []);
 
   return (
     <>

@@ -1,13 +1,14 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Calendar as CalendarIcon, Users, Clock, ArrowRight } from "lucide-react";
 
 const TIMES = ["12:00", "13:30", "18:00", "19:30", "21:00"];
 
 export function ReservationTeaser() {
   const navigate = useNavigate();
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState("");
+  useEffect(() => { setDate(new Date().toISOString().slice(0, 10)); }, []);
   const [guests, setGuests] = useState(2);
   const [time, setTime] = useState("19:30");
 
