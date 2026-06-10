@@ -65,7 +65,7 @@ function CateringPage() {
       <section className="relative py-20">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
           <div className="relative aspect-[5/6] overflow-hidden rounded-3xl border border-white/10" style={{ boxShadow: "var(--shadow-luxury)" }}>
-            <img src={catering} alt="Elegant Nigerian catering setup" width={1600} height={1024} loading="lazy" className="h-full w-full object-cover" />
+            <img src={catering} alt="MamaPut catering buffet service at a private event" width={1600} height={1024} loading="lazy" className="h-full w-full object-cover" />
           </div>
           <form
             onSubmit={(e) => {
