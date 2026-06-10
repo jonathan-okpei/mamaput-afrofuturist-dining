@@ -122,11 +122,22 @@ function OrderPage() {
 
               <button
                 disabled={!items.length}
-                onClick={() => { toast.success("Order placed", { description: "We'll text you a tracking link shortly." }); setCart({}); }}
+                onClick={() => {
+                  const lines = items.map((i) => `• ${i.qty} × ${i.name} — ${formatNGN(i.qty * i.price)}`).join("\n");
+                  const message =
+                    `Hello MamaPut, I'd like to place an order:\n\n${lines}\n\n` +
+                    `Subtotal: ${formatNGN(subtotal)}\n` +
+                    `Delivery: ${delivery ? formatNGN(delivery) : "—"}\n` +
+                    `Total: ${formatNGN(subtotal + delivery)}\n\n` +
+                    `Please confirm availability and delivery time. Thank you!`;
+                  const url = `https://wa.me/2347006262788?text=${encodeURIComponent(message)}`;
+                  window.open(url, "_blank", "noopener,noreferrer");
+                  toast.success("Opening WhatsApp", { description: "Send the message to confirm your order." });
+                }}
                 className="mt-6 inline-flex w-full justify-center rounded-full py-3 text-sm font-semibold text-charcoal transition disabled:cursor-not-allowed disabled:opacity-40"
                 style={{ background: "var(--gradient-gold)", boxShadow: "var(--shadow-gold)" }}
               >
-                Checkout
+                Checkout on WhatsApp
               </button>
             </div>
           </aside>
