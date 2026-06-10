@@ -5,6 +5,7 @@ import pepperSoup from "@/assets/dish-pepper-soup.jpg";
 import amala from "@/assets/dish-amala.jpg";
 import ofada from "@/assets/dish-ofada.jpg";
 import native from "@/assets/dish-native.jpg";
+import beansPlantain from "@/assets/dish-beans-plantain.jpg";
 
 export type Dish = {
   id: string;
