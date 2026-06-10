@@ -8,7 +8,7 @@ import { EventsBand } from "@/components/site/EventsBand";
 import { Testimonials } from "@/components/site/Testimonials";
 import { ReservationTeaser } from "@/components/site/ReservationTeaser";
 import { OrderTeaser } from "@/components/site/OrderTeaser";
-import { GalleryStrip } from "@/components/site/GalleryStrip";
+
 import { LocationSection } from "@/components/site/LocationSection";
 
 export const Route = createFileRoute("/")({
@@ -37,7 +37,7 @@ function HomePage() {
       <Testimonials />
       <ReservationTeaser />
       <OrderTeaser />
-      <GalleryStrip />
+      
       <LocationSection />
     </>
   );
