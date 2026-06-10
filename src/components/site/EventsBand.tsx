@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import events from "@/assets/events-band.jpg";
+import events from "@/assets/event-setting.jpg";
 
 export function EventsBand() {
   return (

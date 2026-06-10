@@ -15,7 +15,7 @@ export function LocationSection() {
         <div className="mt-14 grid gap-6 overflow-hidden rounded-3xl border border-white/10 lg:grid-cols-5">
           <motion.div
             initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
-            className="relative aspect-[16/10] lg:col-span-3 lg:aspect-auto"
+            className="relative aspect-[4/3] lg:col-span-2 lg:aspect-[4/3]"
           >
             <iframe
               title="MamaPut on the map"
@@ -26,7 +26,7 @@ export function LocationSection() {
             <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 60%, var(--charcoal))" }} />
           </motion.div>
 
-          <div className="bg-charcoal-2/80 p-8 lg:col-span-2 lg:p-10">
+          <div className="bg-charcoal-2/80 p-8 lg:col-span-3 lg:p-10">
             <h3 className="font-display text-2xl">MamaPut, Victoria Island</h3>
             <div className="hairline my-6 max-w-[120px]" />
             <ul className="space-y-5 text-sm">

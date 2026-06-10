@@ -2,8 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Music, Wine, Users2, Camera } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
-import events from "@/assets/events-band.jpg";
-import interior from "@/assets/interior-hero.jpg";
+import eventSetting from "@/assets/event-setting.jpg";
+import eventOutdoor from "@/assets/event-outdoor.jpg";
+import eventPatio from "@/assets/event-patio.jpg";
 import { Link } from "@tanstack/react-router";
 
 const KIND = [
@@ -54,8 +55,8 @@ function EventsPage() {
       </section>
 
       <section className="py-16">
-        <div className="mx-auto grid max-w-7xl gap-4 px-4 sm:px-6 lg:grid-cols-2">
-          {[events, interior].map((src, i) => (
+        <div className="mx-auto grid max-w-7xl gap-4 px-4 sm:px-6 lg:grid-cols-3">
+          {[eventSetting, eventOutdoor, eventPatio].map((src, i) => (
             <motion.img
               key={i} src={src} alt="MamaPut event spaces"
               loading="lazy"

@@ -5,6 +5,7 @@ import pepperSoup from "@/assets/dish-pepper-soup.jpg";
 import amala from "@/assets/dish-amala.jpg";
 import ofada from "@/assets/dish-ofada.jpg";
 import native from "@/assets/dish-native.jpg";
+import beansPlantain from "@/assets/dish-beans-plantain.jpg";
 
 export type Dish = {
   id: string;
@@ -87,6 +88,16 @@ export const DISHES: Dish[] = [
     image: native,
     tags: ["Greens", "Heritage"],
     category: "Soups",
+  },
+  {
+    id: "beans-plantain",
+    name: "Beans & Fried Plantain",
+    tagline: "Comfort, in two colours.",
+    description: "Slow-stewed honey beans in a smoky tomato base, served with sweet ripe plantain fried to a deep caramel.",
+    price: 9500,
+    image: beansPlantain,
+    tags: ["Comfort", "Classic"],
+    category: "Signatures",
   },
 ];
 
