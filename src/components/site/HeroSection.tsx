@@ -1,50 +1,67 @@
 import { Link } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, UtensilsCrossed, Sparkles } from "lucide-react";
-
-const Hero3D = lazy(() => import("./Hero3D").then((m) => ({ default: m.Hero3D })));
+import heroBg from "@/assets/dish-jollof.jpg";
 
 export function HeroSection() {
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
-  const [allow3D, setAllow3D] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setAllow3D(!reduced);
-  }, []);
-
   return (
     <section
-      ref={containerRef}
-      onMouseMove={(e) => {
-        const r = containerRef.current?.getBoundingClientRect();
-        if (!r) return;
-        setPointer({ x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5 });
-      }}
-      className="relative isolate min-h-[100svh] overflow-hidden pt-28"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-24"
       style={{ background: "var(--gradient-hero)" }}
     >
-      {/* Backdrop blooms */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-40 left-1/2 h-[700px] w-[700px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
-             style={{ background: "radial-gradient(circle, var(--emerald), transparent 60%)" }} />
-        <div className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full opacity-30 blur-3xl animate-glow"
-             style={{ background: "radial-gradient(circle, var(--amber-glow), transparent 60%)" }} />
+      {/* Background image */}
+      <div className="absolute inset-0 -z-10">
+        <img
+          src={heroBg}
+          alt="Smoked party jollof rice with grilled beef"
+          className="h-full w-full object-cover"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, color-mix(in oklab, var(--charcoal) 75%, transparent) 0%, color-mix(in oklab, var(--charcoal) 55%, transparent) 40%, color-mix(in oklab, var(--charcoal) 85%, transparent) 100%)",
+          }}
+        />
       </div>
 
-      {/* 3D scene */}
-      <div className="absolute inset-0 -z-0">
-        {allow3D ? (
-          <Suspense fallback={null}>
-            <Hero3D pointer={pointer} />
-          </Suspense>
-        ) : null}
+      {/* Backdrop blooms */}
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div
+          className="absolute -top-40 left-1/2 h-[700px] w-[700px] -translate-x-1/2 rounded-full opacity-30 blur-3xl"
+          style={{ background: "radial-gradient(circle, var(--emerald), transparent 60%)" }}
+        />
+        <div
+          className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full opacity-25 blur-3xl animate-glow"
+          style={{ background: "radial-gradient(circle, var(--amber-glow), transparent 60%)" }}
+        />
+      </div>
+
+      {/* Marquee dish names — directly under the nav */}
+      <div className="relative z-10 overflow-hidden border-y border-white/5 bg-charcoal/30 py-3 backdrop-blur-sm">
+        <div className="flex w-max animate-marquee gap-12 text-xs uppercase tracking-[0.3em] text-foreground/50 sm:text-sm">
+          {[...Array(2)].flatMap((_, k) =>
+            [
+              "Jollof Rice",
+              "Egusi & Pounded Yam",
+              "Amala · Ewedu",
+              "Suya",
+              "Pepper Soup",
+              "Ofada Rice",
+              "Native Soups",
+              "Banga",
+            ].map((n) => (
+              <span key={`${k}-${n}`} className="flex items-center gap-12">
+                <span className="text-gold">✦</span>
+                {n}
+              </span>
+            )),
+          )}
+        </div>
       </div>
 
       {/* Foreground content */}
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center px-4 pt-12 text-center sm:px-6 lg:pt-20">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col items-center px-4 pt-16 pb-16 text-center sm:px-6 lg:pt-24">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -68,7 +85,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.25 }}
-          className="mt-8 max-w-xl text-base text-foreground/75 sm:text-lg"
+          className="mt-8 max-w-xl text-base text-foreground/85 sm:text-lg"
         >
           A premium Nigerian dining house in the heart of Lagos —
           where heritage recipes meet modern technique, served under
@@ -97,26 +114,13 @@ export function HeroSection() {
           </Link>
         </motion.div>
 
-        {/* Marquee dish names */}
-        <div className="absolute bottom-24 left-0 right-0 overflow-hidden">
-          <div className="flex w-max animate-marquee gap-12 text-sm uppercase tracking-[0.3em] text-foreground/30">
-            {[...Array(2)].flatMap((_, k) => (
-              ["Jollof Rice", "Egusi & Pounded Yam", "Amala · Ewedu", "Suya", "Pepper Soup", "Ofada Rice", "Native Soups", "Banga"].map((n) => (
-                <span key={`${k}-${n}`} className="flex items-center gap-12">
-                  <span>✦</span>{n}
-                </span>
-              ))
-            ))}
-          </div>
-        </div>
-
-        {/* Scroll cue */}
+        {/* Scroll cue — under the buttons, at the bottom of the hero */}
         <motion.a
           href="#story"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 1 }}
-          className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-foreground/50"
+          className="mt-auto flex flex-col items-center gap-2 pt-16 text-xs uppercase tracking-[0.3em] text-foreground/60 hover:text-gold"
         >
           Scroll
           <ArrowDown className="h-4 w-4 animate-bounce" />
