@@ -6,6 +6,7 @@ import amala from "@/assets/dish-amala.jpg";
 import ofada from "@/assets/dish-ofada.jpg";
 import native from "@/assets/dish-native.jpg";
 import beansPlantain from "@/assets/dish-beans-plantain.jpg";
+import spagChicken from "@/assets/dish-spag-chicken.jpg";
 
 export type Dish = {
   id: string;
@@ -97,6 +98,16 @@ export const DISHES: Dish[] = [
     price: 9500,
     image: beansPlantain,
     tags: ["Comfort", "Classic"],
+    category: "Signatures",
+  },
+  {
+    id: "spag-chicken",
+    name: "Jollof Spaghetti & Grilled Chicken",
+    tagline: "A Lagos weekend on a plate.",
+    description: "Smoky tomato-pepper spaghetti tossed in our house jollof base, served with marinated grilled chicken and sautéed peppers.",
+    price: 11500,
+    image: spagChicken,
+    tags: ["Crowd favourite", "Grill"],
     category: "Signatures",
   },
 ];
