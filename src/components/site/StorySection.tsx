@@ -19,7 +19,7 @@ export function StorySection() {
                style={{ boxShadow: "var(--shadow-luxury)" }}>
             <img
               src={heritage}
-              alt="Nigerian chef in traditional gele preparing native cuisine"
+              alt="Okra soup with prawns and assorted meat — a MamaPut signature"
               width={1024} height={1280}
               loading="lazy"
               className="h-full w-full object-cover"
